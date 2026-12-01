@@ -1,7 +1,8 @@
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Q, Count, Sum, Avg, Max, Min, OuterRef, Subquery
 from .models import Book, Address, Student, Publisher
+from .forms import BookForm
 
 
 def index(request):
@@ -169,3 +170,90 @@ def lab9_task6(request):
         )
     )
     return render(request, 'bookmodule/lab9_task6.html', {'publishers': publishers})
+
+
+#lab10 - Part 1: CRUD without Django forms
+def lab10_p1_list(request):
+    books = Book.objects.all().order_by('id')
+    return render(request, 'bookmodule/lab10_p1_list.html', {'books': books})
+
+
+def lab10_p1_add(request):
+    if request.method == 'POST':
+        try:
+            Book.objects.create(
+                title=request.POST.get('title', '').strip(),
+                author=request.POST.get('author', '').strip(),
+                price=float(request.POST.get('price') or 0),
+                edition=int(request.POST.get('edition') or 1),
+            )
+            return redirect('books.lab10_p1_list')
+        except ValueError:
+            error = 'Price must be a number and edition must be a whole number.'
+            return render(request, 'bookmodule/lab10_p1_form.html',
+                          {'heading': 'Add a new book', 'values': request.POST, 'error': error})
+    return render(request, 'bookmodule/lab10_p1_form.html',
+                  {'heading': 'Add a new book', 'values': {}})
+
+
+def lab10_p1_edit(request, id):
+    book = get_object_or_404(Book, pk=id)
+    if request.method == 'POST':
+        try:
+            book.title = request.POST.get('title', '').strip()
+            book.author = request.POST.get('author', '').strip()
+            book.price = float(request.POST.get('price') or 0)
+            book.edition = int(request.POST.get('edition') or 1)
+            book.save()
+            return redirect('books.lab10_p1_list')
+        except ValueError:
+            error = 'Price must be a number and edition must be a whole number.'
+            return render(request, 'bookmodule/lab10_p1_form.html',
+                          {'heading': 'Edit book', 'values': request.POST, 'error': error})
+    values = {'title': book.title, 'author': book.author,
+              'price': book.price, 'edition': book.edition}
+    return render(request, 'bookmodule/lab10_p1_form.html',
+                  {'heading': 'Edit book', 'values': values})
+
+
+def lab10_p1_delete(request, id):
+    book = get_object_or_404(Book, pk=id)
+    book.delete()
+    return redirect('books.lab10_p1_list')
+
+
+#lab10 - Part 2: CRUD with Django forms (validation)
+def lab10_p2_list(request):
+    books = Book.objects.all().order_by('id')
+    return render(request, 'bookmodule/lab10_p2_list.html', {'books': books})
+
+
+def lab10_p2_add(request):
+    if request.method == 'POST':
+        form = BookForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab10_p2_list')
+    else:
+        form = BookForm()
+    return render(request, 'bookmodule/lab10_p2_form.html',
+                  {'form': form, 'heading': 'Add a new book'})
+
+
+def lab10_p2_edit(request, id):
+    book = get_object_or_404(Book, pk=id)
+    if request.method == 'POST':
+        form = BookForm(request.POST, instance=book)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab10_p2_list')
+    else:
+        form = BookForm(instance=book)
+    return render(request, 'bookmodule/lab10_p2_form.html',
+                  {'form': form, 'heading': 'Edit book'})
+
+
+def lab10_p2_delete(request, id):
+    book = get_object_or_404(Book, pk=id)
+    book.delete()
+    return redirect('books.lab10_p2_list')

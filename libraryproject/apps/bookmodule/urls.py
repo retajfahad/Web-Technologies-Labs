@@ -26,4 +26,14 @@ urlpatterns = [
     path('lab9/task4', views.lab9_task4, name="books.lab9_task4"),
     path('lab9/task5', views.lab9_task5, name="books.lab9_task5"),
     path('lab9/task6', views.lab9_task6, name="books.lab9_task6"),
+    # lab10 - part 1 (without Django forms)
+    path('lab9_part1/listbooks', views.lab10_p1_list, name="books.lab10_p1_list"),
+    path('lab9_part1/addbook', views.lab10_p1_add, name="books.lab10_p1_add"),
+    path('lab9_part1/editbook/<int:id>', views.lab10_p1_edit, name="books.lab10_p1_edit"),
+    path('lab9_part1/deletebook/<int:id>', views.lab10_p1_delete, name="books.lab10_p1_delete"),
+    # lab10 - part 2 (with Django forms)
+    path('lab9_part2/listbooks', views.lab10_p2_list, name="books.lab10_p2_list"),
+    path('lab9_part2/addbook', views.lab10_p2_add, name="books.lab10_p2_add"),
+    path('lab9_part2/editbook/<int:id>', views.lab10_p2_edit, name="books.lab10_p2_edit"),
+    path('lab9_part2/deletebook/<int:id>', views.lab10_p2_delete, name="books.lab10_p2_delete"),
 ]
