@@ -10,15 +10,15 @@
 {% if books %}
 <table border="1">
   <tr>
-    <th>ID</th>
-    <th>Title</th>
-    <th>Author</th>
+       <th>ID</th>
+       <th>Title</th>
+       <th>Author</th>
   </tr>
   {% for book in books %}
   <tr>
-    <td>{{ book.id }}</td>
-    <td>{{ book.title }}</td>
-    <td>{{ book.author }}</td>
+       <td>{{ book.id }}</td>
+       <td>{{ book.title }}</td>
+       <td>{{ book.author }}</td>
   </tr>
   {% endfor %}
 </table>
@@ -28,4 +28,9 @@
 
 <br/>
 <a href="{% url 'books.search' %}">Back to search</a>
+
+{% for obj in books %}
+    ID: {{obj.id}}, Title: {{obj.title}}
+    <hr>
+{% endfor %}
 {% endblock content %}
