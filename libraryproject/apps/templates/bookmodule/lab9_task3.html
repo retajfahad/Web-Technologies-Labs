@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 9 - Task 3</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #888; padding: 6px 14px; text-align: left; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+    <h2>Task 3: Oldest book of each publisher</h2>
+    <table>
+        <tr>
+            <th>Publisher</th>
+            <th>Oldest book</th>
+            <th>Publication date</th>
+        </tr>
+        {% for p in publishers %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.oldest_title|default:"No books" }}</td>
+            <td>{{ p.oldest_date|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No publishers found.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
